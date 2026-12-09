@@ -1,0 +1,33 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Wallet</title>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<nav id="nav" class="nav" aria-label="Main"></nav>
+
+<!-- HOME VIEW -->
+<main class="wrap" id="view-home" hidden>
+  <header class="top">
+    <div><p class="hint" style="margin:0">Welcome back</p><h1 id="h-greet">&nbsp;</h1></div>
+    <span id="h-avatar"></span>
+  </header>
+  <section class="card balance" aria-labelledby="bal-l">
+    <small id="bal-l">Available balance</small>
+    <div class="amt num" id="h-bal" aria-live="polite">—</div>
+    <small>Wallet ID <span class="num" id="h-wid">—</span></small>
+    <div style="margin-top:12px"><span class="chip" id="h-status"></span></div>
+  </section>
+  <nav class="actions" aria-label="Quick actions">
+    <a href="send.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Send</a>
+    <a href="cash-in.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Cash in</a>
+    <a href="cash-out.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>Cash out</a>
+    <a href="receive.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Receive</a>
+  </nav>
+  <section class="card" aria-labelledby="act-h">
+    <div class="head"><h2 id="act-h">Recent activity</h2><a class="link" href="transaction.html">View all</a></div>
+    <div id="h-activity" aria-busy="true"></div>
+  </section>
+</main>
