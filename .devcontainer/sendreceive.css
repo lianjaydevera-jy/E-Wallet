@@ -1,10 +1,10 @@
 :root {
-  --navy: #102A43;     /* Primary: RGB(16, 42, 67) */
-  --emerald: #008F69;  /* Accent: RGB(0, 143, 105) */
+  --navy: #102A43;
+  --emerald: #008F69;
   --emerald-hover: #007556;
-  --white: #FAFCFB;    /* Background: RGB(250, 252, 251) */
-  --mint: #E8F2EE;     /* Secondary background: RGB(232, 242, 238) */
-  --slate: #526477;    /* Secondary text: RGB(82, 100, 119) */
+  --white: #FAFCFB;
+  --mint: #E8F2EE;
+  --slate: #526477;
   --border: #D5E2DC;
   --surface: #FFFFFF;
 }
@@ -231,6 +231,25 @@ h1, h2, h3, .brand {
 }
 
 .field input:focus {
+  outline: none;
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(0, 143, 105, 0.16);
+}
+
+/* Dropdowns */
+.field select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.field select:focus {
   outline: none;
   border-color: var(--emerald);
   box-shadow: 0 0 0 3px rgba(0, 143, 105, 0.16);
