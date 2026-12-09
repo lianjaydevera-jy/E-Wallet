@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Wallet</title>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<nav id="nav" class="nav" aria-label="Main"></nav>
+
+<!-- HOME VIEW -->
+<main class="wrap" id="view-home" hidden>
+  <header class="top">
+    <div><p class="hint" style="margin:0">Welcome back</p><h1 id="h-greet">&nbsp;</h1></div>
+    <span id="h-avatar"></span>
+  </header>
+  <section class="card balance" aria-labelledby="bal-l">
+    <small id="bal-l">Available balance</small>
+    <div class="amt num" id="h-bal" aria-live="polite">—</div>
+    <small>Wallet ID <span class="num" id="h-wid">—</span></small>
+    <div style="margin-top:12px"><span class="chip" id="h-status"></span></div>
+  </section>
+  <nav class="actions" aria-label="Quick actions">
+    <a href="send.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Send</a>
+    <a href="cash-in.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Cash in</a>
+    <a href="cash-out.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>Cash out</a>
+    <a href="receive.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Receive</a>
+  </nav>
+  <section class="card" aria-labelledby="act-h">
+    <div class="head"><h2 id="act-h">Recent activity</h2><a class="link" href="transaction.html">View all</a></div>
+    <div id="h-activity" aria-busy="true"></div>
+  </section>
+</main>
+
+<!-- PROFILE VIEW -->
+<main class="wrap" id="view-profile" hidden>
+  <header class="top"><h1>Profile</h1><span id="p-avatar"></span></header>
+  <div id="p-load-err"></div>
+  <section class="card" aria-labelledby="acc-h">
+    <h2 id="acc-h" style="margin-bottom:12px">Account</h2>
+    <dl>
+      <dt>Full name</dt><dd id="p-full">—</dd>
+      <dt>Email</dt><dd id="p-email">—</dd>
+      <dt>Wallet ID</dt><dd class="num" id="p-wid">—</dd>
+      <dt>Status</dt><dd><span class="chip" id="p-status">—</span></dd>
+    </dl>
+    <p class="hint" id="p-verify-hint"></p>
+  </section>
+  <section class="card" aria-labelledby="edit-h">
+    <h2 id="edit-h" style="margin-bottom:12px">Edit details</h2>
+    <form id="p-form" novalidate>
+      <div>
+        <label for="displayName">Display name</label>
+        <input id="displayName" name="displayName" autocomplete="nickname" maxlength="40" aria-describedby="displayName-e">
+        <p class="err" id="displayName-e"></p>
+      </div>
+      <div>
+        <label for="contact">Mobile number</label>
+        <input id="contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="contact-h contact-e">
+        <p class="hint" id="contact-h">Used so friends can find you. Format: 09171234567</p>
+        <p class="err" id="contact-e"></p>
+      </div>
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend style="font-weight:600;margin-bottom:8px">Avatar color</legend>
+        <div class="swatches" id="p-swatches"></div>
+      </fieldset>
+      <p class="status" id="p-msg" role="status" hidden></p>
+      <button class="btn" id="p-save" type="submit">Save changes</button>
+    </form>
+  </section>
+  <button class="btn ghost" id="p-logout" type="button">Log out</button>
+</main>
+
+<script src="index.js"></script>
+</body>
+</html>
