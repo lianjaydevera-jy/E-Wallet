@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Altkansya</title>
+    <meta name="description" content="Send instant zero-fee transfers from your Altkansya account." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/sendreceive.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/index.html" class="brand">Altkansya</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="/index.html">Overview</a>
+          <a href="/send.html" class="is-active">Send Money</a>
+          <a href="/receive.html">Receive Money</a>
+        </nav>
+        <a href="/receive.html" class="btn btn-primary btn-sm">Receive Money</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="balance-grid" aria-label="Account summary">
+        <div class="balance-hero">
+          <div>
+            <span class="balance-label">Available Balance · Primary Checking ••4829</span>
+            <p id="balance-display" class="balance-value num">₱14,850.00</p>
+          </div>
+          <span class="balance-label">Instant zero-fee outgoing transfers</span>
+        </div>
+
+        <div class="stat-card stat-card--white">
+          <span class="stat-title">Total Sent</span>
+          <p id="sent-total" class="stat-amount num">-₱1,890.00</p>
+          <span id="sent-count" class="stat-sub">2 outgoing transfers</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-title">Need Funds Instead?</span>
+          <p class="stat-sub">Share your link or log an incoming payment on the Receive page.</p>
+          <a href="/receive.html" class="btn btn-primary btn-sm">Go to Receive</a>
+        </div>
+      </section>
+
+      <div class="transfer-grid">
+        <section class="card">
+          <div class="card-header">
+            <h2>Send Money</h2>
+            <p>Instant zero-fee transfer from Primary Checking</p>
+          </div>
+
+          <form id="send-form" class="form-stack" novalidate>
+            <div class="field">
+              <label>Quick Recipients</label>
+              <div class="chip-row" id="recipient-chips">
+                <button type="button" class="chip-btn" data-name="Jeff Jemar Deiparine" data-handle="@jeffjemar.r">Jeff Jemar Deiparine</button>
+                <button type="button" class="chip-btn" data-name="Vinz Apor" data-handle="@vapor">Vinz Apor</button>
+                <button type="button" class="chip-btn" data-name="Lian Devera" data-handle="@lian.devera">Lian Devera</button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="send-name">Recipient Name</label>
+                <input id="send-name" type="text" placeholder="e.g. Juan Dela Cruz" required />
+              </div>
+              <div class="field">
+                <label for="send-handle">Handle or Email</label>
+                <input id="send-handle" type="text" placeholder="@juan.delacruz" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="send-amount">Amount (PHP)</label>
+              <input id="send-amount" class="num" type="number" min="0.01" step="0.01" placeholder="0.00" required />
+            </div>
+
+            <div class="chip-row" id="amount-chips">
+              <button type="button" class="chip-btn" data-amount="50.00">₱50</button>
+              <button type="button" class="chip-btn" data-amount="150.00">₱150</button>
+              <button type="button" class="chip-btn" data-amount="500.00">₱500</button>
+            </div>
+
+            <div class="field">
+              <label for="send-note">Note (Optional)</label>
+              <input id="send-note" type="text" placeholder="Rent share, invoice #104..." />
+            </div>
+
+            <div id="send-feedback" class="feedback" role="status"></div>
+
+            <button type="submit" class="btn btn-accent btn-full">Send Money</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Recent Outgoing Transfers</h2>
+            <p>Payments sent from your Altkansya account</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Recipient</th>
+                  <th>Type</th>
+                  <th>Note</th>
+                  <th>Date</th>
+                  <th class="text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="sent-ledger-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="/send.js"></script>
+  </body>
+</html>
