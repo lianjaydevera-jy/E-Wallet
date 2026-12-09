@@ -6,13 +6,22 @@
 <link rel="stylesheet" href="index.css">
 </head>
 <body>
-<nav id="nav" class="nav" aria-label="Main"></nav>
+<nav id="nav" class="nav" aria-label="Main">
+  <a href="home.html" aria-current="page">Home</a>
+  <a href="send.html">Send</a>
+  <a href="receive.html" class="more">Receive</a>
+  <a href="cash-in.html" class="more">Cash in</a>
+  <a href="cash-out.html" class="more">Cash out</a>
+  <a href="transaction.html">History</a>
+  <a href="profile.html">Profile</a>
+  <a href="index.html" class="more">Log out</a>
+</nav>
 
 <!-- HOME VIEW -->
-<main class="wrap" id="view-home" hidden>
+<main class="wrap" id="view-home">
   <header class="top">
     <div><p class="hint" style="margin:0">Welcome back</p><h1 id="h-greet">&nbsp;</h1></div>
-    <span id="h-avatar"></span>
+    <span id="h-avatar"><a class="avatar" href="profile.html" aria-label="Open profile">?</a></span>
   </header>
   <section class="card balance" aria-labelledby="bal-l">
     <small id="bal-l">Available balance</small>
