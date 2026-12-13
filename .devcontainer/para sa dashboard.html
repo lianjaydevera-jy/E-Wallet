@@ -1,0 +1,31 @@
+  <section class="card" aria-labelledby="ver-h">
+    <h2 id="ver-h" style="margin-bottom:8px">Account verification</h2>
+    <p class="hint" id="ver-text" style="margin:0 0 12px"></p>
+    <button class="btn" id="ver-open" type="button">Verify my account</button>
+  </section>
+
+  <dialog id="ver-dialog" class="modal" aria-labelledby="ver-title">
+    <form id="ver-form" novalidate>
+      <h2 id="ver-title">Verify your account</h2>
+      <p class="hint" style="margin:0">Demo only: no ID is uploaded, and only the last 4 characters of your ID number are kept.</p>
+      <div>
+        <label for="ver-idType">ID type</label>
+        <select id="ver-idType" aria-describedby="ver-idType-e"></select>
+        <p class="err" id="ver-idType-e"></p>
+      </div>
+      <div>
+        <label for="ver-idNumber">ID number</label>
+        <input id="ver-idNumber" autocomplete="off" maxlength="24" aria-describedby="ver-idNumber-e">
+        <p class="err" id="ver-idNumber-e"></p>
+      </div>
+      <div>
+        <label class="check" for="ver-confirmed"><input type="checkbox" id="ver-confirmed" aria-describedby="ver-confirmed-e">I confirm these details match my ID</label>
+        <p class="err" id="ver-confirmed-e"></p>
+      </div>
+      <p class="status" id="ver-msg" role="status" hidden></p>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="ver-cancel">Cancel</button>
+        <button type="submit" class="btn" id="ver-submit">Submit for verification</button>
+      </div>
+    </form>
+  </dialog>
