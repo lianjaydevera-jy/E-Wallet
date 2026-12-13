@@ -1,0 +1,9 @@
+.receipt{border:1px solid #c9ddd4;border-radius:14px;padding:20px;width:min(420px,calc(100vw - 32px))}
+.receipt::backdrop{background:rgba(16,42,67,.55)}
+.receipt h2{margin:0}
+.receipt-list{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:16px 0}
+.receipt-list dt{color:#526477}
+.receipt-list dd{margin:0;text-align:right;word-break:break-word;font-variant-numeric:tabular-nums;text-transform:capitalize}
+.receipt-list dd.receipt-total{font-weight:700}
+.receipt-actions{display:flex;gap:8px;justify-content:flex-end}
+@media print{body *{visibility:hidden}.receipt,.receipt *{visibility:visible}.receipt{position:absolute;inset:0;border:0}.receipt-actions{display:none}}
